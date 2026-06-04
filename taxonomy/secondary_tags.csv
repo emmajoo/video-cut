@@ -1,0 +1,12 @@
+tag_id,tag_name,transcript_keywords,negative_keywords,audio_cues,visual_cues,late_minute_bonus,score_weight,threshold,enabled
+hat_trick,Hat Trick,"hat-trick|third goal|his third of the game","","crowd_spike|commentator_spike","celebration|replay",6,94,62,true
+equalizer,Equalizer,"equaliser|equalizer|level terms|back on level terms","","crowd_spike","scoreboard_change|celebration",8,90,58,true
+winning_goal,Winning Goal,"winner|the winner|decisive goal","","commentator_spike","scoreboard_change|celebration",10,92,60,true
+late_drama,Late Drama,"late|in stoppage time|at the death|dramatic","","crowd_spike","scoreboard_change|celebration",12,90,60,true
+controversial,Controversial,"controversial|debate|not happy|furious","","crowd_reaction|whistle","players_protesting|referee_closeup|replay",0,78,52,true
+var_related,VAR Related,"var|checking|review|decision pending","","whistle|crowd_reaction","referee_closeup|replay|players_protesting",0,82,54,true
+one_on_one,One on One,"one on one|through on goal","","commentator_spike","goalmouth_action",0,74,50,true
+long_shot,Long Shot,"from distance|long range|from way out","","commentator_spike","replay",0,76,50,true
+top_corner,Top Corner,"top corner|top bin","","commentator_spike","replay",0,80,55,true
+defensive_error,Defensive Error,"mistake|error|gave it away","","commentator_spike","replay|goalmouth_action",0,72,50,true
+emotional_celebration,Emotional Celebration,"look what it means|what a celebration|huge emotion","","crowd_spike","celebration|crowd_cutaway",4,74,50,true

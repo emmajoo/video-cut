@@ -1,0 +1,24 @@
+version: 1
+
+# A small catalog of example scoreboard/clock ROIs.
+# Coordinates are [x, y, w, h] in SOURCE VIDEO PIXELS.
+#
+# You should create your own entry after inspecting your match video overlay.
+# Tip: start with a generous box around the clock+score, then tighten for OCR accuracy.
+
+presets:
+  generic_top_left_720p:
+    description: "Common top-left overlay for 1280x720 broadcasts (example only)."
+    roi: [0, 0, 600, 120]
+    psm: 7
+
+  generic_top_left_1080p:
+    description: "Common top-left overlay for 1920x1080 broadcasts (example only)."
+    roi: [0, 0, 780, 160]
+    psm: 7
+
+  generic_top_right_1080p:
+    description: "Some feeds place the overlay top-right (example only)."
+    roi: [1140, 0, 780, 160]
+    psm: 7
+

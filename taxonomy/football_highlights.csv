@@ -1,0 +1,10 @@
+category_id,category_name,transcript_keywords,negative_keywords,audio_cues,visual_cues,scoreboard_change_required,replay_bonus,late_minute_bonus,min_match_minute,max_match_minute,score_weight,threshold,pre_roll_sec,post_roll_sec,target_clip_sec,enabled
+epic_force,Epic Force,"unbelievable|what a strike|stunning|amazing|brilliant","","crowd_spike|commentator_spike","replay|celebration|scoreboard_change",false,true,true,0,130,95,70,10,20,30,true
+winning_goal,Winning Goal,"winner|late winner|dramatic goal|the winner","","crowd_spike|commentator_spike","scoreboard_change|celebration|replay",true,true,true,75,130,100,80,12,18,30,true
+big_save,Big Save,"what a save|saved it|brilliant save","","crowd_spike|commentator_spike","replay|goalmouth_action",false,true,false,0,130,85,65,8,18,26,true
+var_drama,VAR Drama,"var|checking|decision|review","","crowd_reaction","referee_closeup|players_protesting|replay",false,true,false,0,130,80,60,10,20,30,true
+missed_sitter,Missed Sitter,"should have scored|how did he miss|sitter","","crowd_gasp|commentator_spike","replay|player_head_hands",false,true,false,0,130,78,58,8,16,24,true
+defensive_error,Defensive Error,"mistake|error|gave it away","","commentator_spike","goalmouth_action|replay",false,true,false,0,130,72,55,8,16,24,true
+celebration,Celebration,"goal|scores","","crowd_spike","celebration|replay|crowd_cutaway",false,true,false,0,130,65,50,6,16,22,true
+red_card,Red Card,"red card|sent off","","crowd_reaction|whistle","referee_closeup|card_shown|player_protest",false,false,false,0,130,90,65,10,20,30,true
+

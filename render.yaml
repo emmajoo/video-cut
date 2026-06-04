@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: football-highlight-detector
+    runtime: docker
+    plan: standard
+    healthCheckPath: /
+    disk:
+      name: football-highlight-storage
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 50
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: STORAGE_ROOT
+        value: /opt/render/project/src/storage
+      - key: OUTPUTS_DIR
+        value: /opt/render/project/src/storage/outputs
+      - key: VIDEOS_DIR
+        value: /opt/render/project/src/storage/videos
+      - key: LOCALHOST_JOB_MODE
+        value: full
+      - key: LOCALHOST_RENDER_QUALITY_MODE
+        value: preview
+      - key: LOCALHOST_MAX_RENDER_WORKERS
+        value: 1

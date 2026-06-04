@@ -1,0 +1,14 @@
+.git
+.venv
+.uv-cache
+.pytest_cache
+__pycache__
+.DS_Store
+outputs
+videos
+sample_outputs
+tools
+*.pyc
+*.pyo
+*.pyd
+*.log

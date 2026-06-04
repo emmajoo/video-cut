@@ -1,0 +1,153 @@
+version: 1
+
+window_sec: 2.0
+merge_gap_sec: 6.0
+
+export:
+  enabled: true
+  top_n: 10
+  default_clip_sec: 30.0
+  video_codec: libx264
+  audio_codec: aac
+  crf: 20
+  preset: veryfast
+
+audio:
+  enabled: true
+  sample_rate: 16000
+  spike_zscore_threshold: 1.5
+
+transcription:
+  enabled: true
+  backend: whispercpp   # whispercpp | whisper
+  whispercpp_bin: /Users/emma/Documents/boo/football-highlight-detector/bin/whisper-cli
+  whispercpp_model: models/ggml-base.en.bin
+  language: en
+  strict: false
+  whispercpp_no_gpu: true
+
+scene_detection:
+  enabled: true
+  threshold: 27.0
+
+ocr:
+  enabled: true
+  # ROI is [x, y, w, h] in source video pixels.
+  # You must tune this for your broadcast.
+  roi: [0, 0, 600, 120]
+  sample_every_sec: 2.0
+  score_change_lookback_sec: 90.0
+  min_scoreboard_confidence: 0.3
+  allow_low_confidence_scoreboard_fallback: true
+  debug_export: false
+  debug_every_sec: 600.0
+  debug_max_samples: 30
+  psm: 7
+  upscale: 2.0
+  whitelist: "0123456789:-–. "
+  tesseract_cmd: /Users/emma/Documents/boo/football-highlight-detector/tools/mamba/envs/tesseract/bin/tesseract
+
+features:
+  scene_cut_near_sec: 2.0
+  replay_lookahead_sec: 20.0
+  replay_short_scene_sec: 3.0
+  replay_min_short_scenes: 3
+  late_game_minute: 80
+  frame_sample_every_sec: 2.0
+
+event_detection:
+  # Eventness is computed at this resolution (sec). Lower = better boundaries, slower.
+  resolution_sec: 0.5
+  peak_threshold: 25.0
+  min_peak_distance_sec: 3.0
+  cluster_gap_sec: 6.0
+  boundary_floor: 10.0
+  boundary_sustain_sec: 2.0
+  max_expand_pre_sec: 18.0
+  max_expand_post_sec: 26.0
+  weights:
+    audio_z: 8.0
+    crowd_spike: 15.0
+    commentator_spike: 12.0
+    transcript_hit: 10.0
+    replay_like: 6.0
+    scoreboard_changed: 20.0
+    scene_near: 3.0
+    silence_to_spike: 10.0
+    spike_to_replay: 8.0
+    gasp_to_replay: 10.0
+  silence_z_threshold: -0.4
+  gasp_min_z: 0.6
+  gasp_max_z: 1.6
+  shape_lookback_sec: 2.0
+  shape_lookahead_sec: 3.0
+
+classification:
+  min_primary_confidence: 0.15
+  candidate_threshold: 50.0
+  export_threshold: 60.0
+  allow_unknown_events: true
+  max_debug_candidates: 200
+  phrase_match_window_sec: 10.0
+  dedup_iou: 0.75
+
+family_clips:
+  goal:
+    pre_roll_sec: 10.0
+    post_roll_sec: 18.0
+    target_clip_sec: 30.0
+  big_save:
+    pre_roll_sec: 8.0
+    post_roll_sec: 14.0
+    target_clip_sec: 26.0
+  missed_goal:
+    pre_roll_sec: 8.0
+    post_roll_sec: 14.0
+    target_clip_sec: 26.0
+  penalty_awarded:
+    pre_roll_sec: 10.0
+    post_roll_sec: 18.0
+    target_clip_sec: 30.0
+  penalty_scored:
+    pre_roll_sec: 10.0
+    post_roll_sec: 18.0
+    target_clip_sec: 30.0
+  penalty_missed:
+    pre_roll_sec: 10.0
+    post_roll_sec: 18.0
+    target_clip_sec: 30.0
+  penalty_saved:
+    pre_roll_sec: 10.0
+    post_roll_sec: 18.0
+    target_clip_sec: 30.0
+  red_card:
+    pre_roll_sec: 10.0
+    post_roll_sec: 22.0
+    target_clip_sec: 32.0
+  yellow_card:
+    pre_roll_sec: 8.0
+    post_roll_sec: 16.0
+    target_clip_sec: 24.0
+  fighting_scene:
+    pre_roll_sec: 8.0
+    post_roll_sec: 16.0
+    target_clip_sec: 24.0
+
+scoring:
+  scoreboard_required_mode: auto   # strict | soft | auto
+  ocr_min_score_samples_for_strict: 6
+  scoreboard_relax_threshold_delta: 15.0
+  threshold_basis: normalized      # normalized | weighted
+  weights:
+    transcript_hit: 12.0
+    negative_hit: 20.0
+    audio_cue: 12.0
+    audio_z_per_unit: 4.0
+    visual_cue: 8.0
+    scene_change_bonus: 6.0
+    scoreboard_change_bonus: 20.0
+    replay_bonus: 10.0
+    late_minute_bonus: 10.0
+
+logging:
+  level: INFO

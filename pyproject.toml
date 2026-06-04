@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-highlight-mvp"
+version = "0.1.0"
+description = "Production-minded MVP: automatic football highlight detection and clip export."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "You" }]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+  "pydub>=0.25.1",
+  "opencv-python>=4.8",
+  "scenedetect>=0.6.3",
+  "pytesseract>=0.3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+excel = ["openpyxl>=3.1.2"]
+viz = ["matplotlib>=3.8"]
+librosa = ["librosa>=0.10.1", "soundfile>=0.12.1"]
+whisper = ["openai-whisper>=20231117"]
+
+[project.scripts]
+football-highlights = "src.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
